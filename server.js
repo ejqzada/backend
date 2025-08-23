@@ -24,10 +24,10 @@ app.post('/api/register', (req, res) => {
      
     // VULNERABILIDAD DELIBERADA: SQL Injection 
     // En una aplicación real, NUNCA hagas esto 
-    const query = `INSERT INTO users (username, password) VALUES ('${username}', 
-'${password}')`; 
+    // CON VULNERABILIDAD const query = `INSERT INTO users (username, password) VALUES ('${username}', '${password}')`; 
+    const query = `INSERT INTO users (username, password) VALUES (?, ?)`; 
      
-    db.run(query, function(err) { 
+    db.run(query,[username,password], function(err) { 
         if (err) { 
             // VULNERABILIDAD DELIBERADA: Exposición de información sensible 
             console.error('Error en registro:', err); 
