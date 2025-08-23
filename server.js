@@ -55,10 +55,13 @@ app.post('/api/login', (req, res) => {
      
     // VULNERABILIDAD DELIBERADA: SQL Injection 
     // Un atacante podría usar: admin' OR '1'='1' -- 
-    const query = `SELECT * FROM users WHERE username = '${username}' AND password = 
-'${password}'`; 
+
+    //Esta consulta comentada es vulnerable a inyeccion SQL
+
+    //const query = `SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`; "QUERY vulnerable a inyeccion SQL"
+    const query = "SELECT * FROM users WHERE username =? AND password =?";
      
-    db.get(query, (err, user) => { 
+    db.get(query,[username,password], (err, user) => { 
         if (err) { 
             console.error('Error en login:', err); 
             return res.status(500).json({  
